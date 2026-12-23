@@ -2216,7 +2216,9 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
     // A tag do GTM dispara no site todo; quem filtra é aqui.
     const isProductPage = /^\/(produtos?|products?)\/[^/?#]+/.test(window.location.pathname) || window.location.pathname.includes('preview.html') || document.querySelector('meta[property="og:type"][content="product"], meta[property="og:type"][content="nuvemshop:product"]');
 
-    if (isProductPage) {
+    // Rocksolid: endereço de produto que não existe mais abre a página 404 da loja, sem a área do produto
+    const temProduto = () => !!document.querySelector('#single-product') || !/template-404/.test(document.body ? document.body.className : '');
+    if (isProductPage && temProduto()) {
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
         else init();
     }
