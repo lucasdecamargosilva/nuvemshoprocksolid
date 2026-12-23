@@ -218,6 +218,9 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         @media (min-width: 768px) { .q-btn-trigger-ia { width: 72px; height: 72px; top: 48px; right: 16px; } }
         .q-btn-trigger-ia { right: 34px; } /* selo um pouco mais à esquerda */
         @media (min-width: 768px) { .q-btn-trigger-ia { right: 44px; } }
+        /* Rocksolid 23/12/2026 (Lucas): selo mais baixo, abaixo das etiquetas de desconto e frete grátis da loja */
+        .q-btn-trigger-ia { top: 50px; }
+        @media (min-width: 768px) { .q-btn-trigger-ia { top: 84px; } }
 
         /* ── Inline button ── */
         .q-btn-inline-provador {
